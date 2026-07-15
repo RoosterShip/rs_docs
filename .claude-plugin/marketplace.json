@@ -1,0 +1,17 @@
+{
+  "name": "roostership",
+  "owner": {
+    "name": "Chris Jimison",
+    "email": "chris@roostership.com"
+  },
+  "description": "Roostership skills for producing decision-driving professional documentation, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "rs-docs",
+      "source": "./",
+      "description": "A document production pipeline for great technical docs — concept interviews, argument-mapped writeups, four-role reviews, validated Mermaid diagrams, and publishing to PDF or Notion.",
+      "category": "documentation",
+      "keywords": ["documentation", "technical-writing", "decision-docs", "mermaid", "pdf", "notion"]
+    }
+  ]
+}

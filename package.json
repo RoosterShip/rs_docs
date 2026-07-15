@@ -1,0 +1,12 @@
+{
+  "name": "rs-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Roostership documentation skills for Claude Code — concept interviews, argument-mapped writeups, four-role reviews, validated Mermaid diagrams, publishing to PDF or Notion.",
+  "license": "MIT",
+  "author": "Chris Jimison <chris@roostership.com>",
+  "scripts": {
+    "check-deps": "bash scripts/check-deps.sh",
+    "validate": "claude plugin validate . --strict"
+  }
+}
