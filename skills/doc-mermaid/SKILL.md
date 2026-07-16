@@ -67,4 +67,4 @@ ${CLAUDE_PLUGIN_ROOT}/scripts/validate-mermaid.sh <file.md>
 
 The script checks each fence, reporting `BLOCK n (line L): OK|FAIL` with the parser's error. Fix and re-run until it exits 0. A diagram that has not passed this script is not done.
 
-Validating is where this skill's job stops. Getting a validated block into a Notion page (rendering it and embedding the result) is `/doc-notion`'s job.
+Validating is where this skill's job stops. Getting a validated block into a Notion page is `/doc-notion`'s job: by default that's writing the fence in as-is (Notion renders `mermaid` code blocks natively), with an SVG-upload fallback reserved for diagrams that need custom theming or a high-fidelity PDF export.

@@ -14,17 +14,26 @@ Strong:
 
 ## Takeaways block
 
-Replaces the prose-paragraph executive summary: 3–5 bullets, not a paragraph. A reader scanning at the 30-second layer gets the whole shape of the ask from this block alone.
+Replaces the prose-paragraph executive summary: 3–5 labeled points, not a paragraph. A reader scanning at the 30-second layer gets the whole shape of the ask from this block alone. Each label sits on its own line with its explanation as a nested sub-bullet beneath it, never welded to the same line: see `/doc-style`'s "Never weld a label to its explanation."
 
 Weak (prose-paragraph summary, a defect in a decision document):
 > This document explores options for improving backend platform architecture and discusses potential paths forward. It considers several models for service ownership and recommends a hybrid approach that balances platform control with team autonomy, while acknowledging tradeoffs around migration cost and short-term velocity.
 
-Strong:
+Also weak (labels welded to their explanations on the same line):
 > - **Problem**: unclear service ownership causes production firefighting and bottlenecks on a small number of backend specialists.
 > - **Ask**: approve a platform-owned runtime with game-team-owned service logic for new backend services, starting Q3.
-> - **Recommendation**: platform owns the runtime, deployment, and observability; game teams own service-specific logic and configuration.
-> - **Tradeoff**: platform takes on product-ownership responsibility and must staff it.
-> - **Not asking**: no migration of existing services beyond one validation case.
+
+Strong:
+> - **Problem**
+>     - Unclear service ownership causes production firefighting and bottlenecks on a small number of backend specialists.
+> - **Ask**
+>     - Approve a platform-owned runtime with game-team-owned service logic for new backend services, starting Q3.
+> - **Recommendation**
+>     - Platform owns the runtime, deployment, and observability; game teams own service-specific logic and configuration.
+> - **Tradeoff**
+>     - Platform takes on product-ownership responsibility and must staff it.
+> - **Not asking**
+>     - No migration of existing services beyond one validation case.
 
 ## Decision needed
 

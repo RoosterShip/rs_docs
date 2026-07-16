@@ -35,7 +35,7 @@ Replace each of these with a plain, specific alternative. If the sentence says n
 | Copula avoidance ("serves as the backbone", "acts as a bridge") | "is", plus what it actually does. |
 | Trailing "-ing" summary clauses ("…, highlighting the importance of collaboration") | End the sentence at the fact. If the implication matters, give it its own sentence with evidence. |
 | Paragraphs opening Additionally / Moreover / Furthermore | Delete the connector; if two paragraphs need glue, the second's topic sentence should supply the logic. |
-| Bullet lists where every item is **Bold term:** followed by a sentence restating the term | Prose, or a table, or bullets without the bold-restate pattern. |
+| A bold label sharing a line with an explanatory sentence, in a bullet or a paragraph, whether or not it restates the label | Move the explanation to its own line beneath the label; check it also adds information the label doesn't already say. Pure key/value pairs (`**Status:** in-review`) are the only exception. |
 | Em-dash, anywhere, for any reason | Banned outright, not just when overused. Use a comma, colon, semicolon, parentheses, or split into two sentences. |
 | Title Case In Headings | Sentence case. |
 | "In conclusion", "In summary" openers | Cut. A decision doc ends on next steps, not a recap. |

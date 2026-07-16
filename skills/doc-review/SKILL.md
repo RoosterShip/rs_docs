@@ -26,7 +26,7 @@ Done when: each role has produced findings (or an explicit "no findings") with e
 
 ## 3. Score the rubric
 
-Score every category in [RUBRIC.md](RUBRIC.md) pass/fail, with one line of quoted evidence per score. The rubric covers decision clarity, prioritization, argument quality, evidence, alternatives, tradeoffs, structure, language, plus style compliance (orient line and takeaways block present, layered/skimmable readability, short descriptive headings with deck lines, AI-tells absent) and diagram validity. For a markdown file with live mermaid fences, that means `${CLAUDE_PLUGIN_ROOT}/scripts/validate-mermaid.sh` exits 0; for a Notion page, diagrams are already rendered images by the time they're embedded, so this instead confirms every diagram is present and none are broken.
+Score every category in [RUBRIC.md](RUBRIC.md) pass/fail, with one line of quoted evidence per score. The rubric covers decision clarity, prioritization, argument quality, evidence, alternatives, tradeoffs, structure, language, plus style compliance (orient line and takeaways block present, layered/skimmable readability, short descriptive headings with deck lines, AI-tells absent, the density checklist from `/doc-style`) and diagram validity. For a markdown file with live mermaid fences, that means `${CLAUDE_PLUGIN_ROOT}/scripts/validate-mermaid.sh` exits 0; for a Notion page, a diagram is valid whether it's a native `mermaid` code block (the default, confirm it renders with no visible error) or a deliberately embedded image (the fallback, confirm it's present and unbroken).
 
 Done when: every category has a score and evidence.
 

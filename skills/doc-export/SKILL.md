@@ -35,7 +35,7 @@ Done when: the localized file exists and every image in it resolves to a local p
 ${CLAUDE_PLUGIN_ROOT}/scripts/build-pdf.sh <localized-file.md> [docs/<slug>/<slug>.pdf]
 ```
 
-No mermaid re-rendering happens here: diagrams already exist as embedded images in the Notion page (placed by `/doc-writeup` or `/doc-feedback`), so `render-mermaid.sh`'s zero-fence passthrough inside `build-pdf.sh` makes this a straight pandoc-or-fallback build. If the page carries a title in its Document Info block, offer to carry `title`/`author`/`date` onto the PDF's cover page before building.
+Diagrams in the fetched page are a mix by default: most survive as native `mermaid` fences (Notion's default rendering, round-tripped back to fenced code blocks by `notion-fetch`), and some may be embedded images where `/doc-writeup` or `/doc-feedback` deliberately chose the SVG fallback for theming or fidelity. `build-pdf.sh` handles both without any change here: its internal `render-mermaid.sh` call renders whatever live fences remain, and passes through unchanged if there are none. If the page carries a title in its Document Info block, offer to carry `title`/`author`/`date` onto the PDF's cover page before building.
 
 Done when: the PDF exists, opens, and the user has its path.
 

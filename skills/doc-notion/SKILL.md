@@ -46,7 +46,7 @@ The Notion MCP tools available to this plugin have no delete, archive, or trash 
 
 ### Start a document (used by `/doc-idea`)
 
-Given a resolved parent page and a working title: create `<Title> - construction` under the parent, then create `<Title> - idea` under the construction page, with the Document Info block and the idea content the caller provides. Return both page IDs and URLs.
+Given a resolved parent page and a working title: create `<Title> - construction` under the parent, then create `<Title> - idea` under the construction page, with the Document Info block and the idea content the caller provides. An idea page is always created with `Status: in-review`; there is no create-time approval. `/doc-feedback` is the only path to `approved`. Return both page IDs and URLs.
 
 ### Add the writeup (used by `/doc-writeup`)
 
@@ -73,9 +73,13 @@ Two ways to change an existing page's content:
 - **`update_content`** (default): a targeted search-and-replace, `{old_str, new_str}` pairs. Use this for anything scoped to one or a few sections, which is most `/doc-feedback` revisions and most incremental edits.
 - **`replace_content`**: replaces the whole page body. Escalate to this when roughly half or more of the page's sections are touched, when the change is structural (reordering sections, a doc-type change, swapping the recommendation), or when an `old_str` target would match more than one place in the page and so can't be targeted safely.
 
+Notion collapses a single newline within a block: two lines written with one line break between them render as one run-on block, not two. The only way to get two distinct, scannable blocks is a genuine blank line between them. This is the mechanical reason behind most of `/doc-style`'s density checklist; when a page reads as packed or wall-of-text, the fix is almost always a missing blank line, not missing content.
+
 ## Embedding a diagram
 
-Given a mermaid block already validated per `/doc-mermaid`: render it to SVG with `${CLAUDE_PLUGIN_ROOT}/scripts/render-mermaid.sh <temp-file> <out-dir> --format svg` against a temp file holding just that one block, upload the resulting SVG via `notion-create-attachment` (its `content` field, since SVG is on the small-UTF8-text-content supported list and these renders are well under the 200KiB limit), then splice the returned `markdown_source` into the page content at the diagram's position. Do this per diagram, immediately, not batched at the end of drafting: an unattached upload expires about an hour after creation.
+**Default: write the validated fence.** Notion renders a ` ```mermaid ` code block natively (shipped December 2021); nothing needs converting. Given a mermaid block already validated per `/doc-mermaid`, write it into the page content exactly as a normal ` ```mermaid ` fenced code block. That's the entire procedure for the default case.
+
+**Fallback: render to SVG and upload.** Reach for this only when a diagram genuinely needs something the native renderer can't do: custom theming or brand colors (Notion strips the `%%{init}%%` directive and adapts to neither light nor dark mode), or a high-fidelity PDF export (PDF rasterizes the native block; an uploaded SVG stays crisp). This is a deliberate per-diagram choice, never the default. When it applies: render the block to SVG with `${CLAUDE_PLUGIN_ROOT}/scripts/render-mermaid.sh <temp-file> <out-dir> --format svg` against a temp file holding just that one block, upload the resulting SVG via `notion-create-attachment` (its `content` field, since SVG is on the small-UTF8-text-content supported list and these renders are well under the 200KiB limit), then splice the returned `markdown_source` into the page content in place of the fence. Do this per diagram, immediately: an unattached upload expires about an hour after creation.
 
 ## Reading comments
 
@@ -85,4 +89,4 @@ There is no comment-resolve API in this tool set. The only way to acknowledge a 
 
 ## Verify after writing
 
-After any page create or content change, fetch it back and check: the section count matches what was intended, every diagram appears as an image with nothing broken, no paragraph was silently truncated at a rich-text boundary, and tables survived. Report the page URL together with anything that degraded.
+After any page create or content change, fetch it back and check: the section count matches what was intended, every diagram renders (a native `mermaid` block with no visible error, or an embedded image with nothing broken, per whichever was deliberately chosen), no paragraph was silently truncated at a rich-text boundary, and tables survived. Also check the page against `/doc-style`'s density checklist: the page reads as distinct chunks at a glance (the squint test), takeaways and summary bullets are one line each, and tables are terse. Report the page URL together with anything that degraded.

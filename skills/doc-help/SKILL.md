@@ -10,8 +10,8 @@ Show the user where they are in the documentation pipeline and which skill to ru
 
 ## The main flow: idea to shipped document
 
-1. **`/doc-idea`**: start here with a topic or rough notes, and the parent Notion page the finished document will live under. Interviews you into a document contract, argument map, and ranked outline; ends with an idea page awaiting your approval. Approving the outline is the pipeline's control point: fix the argument here, cheaply.
-2. **`/doc-feedback`**: read inline Notion comments on the idea (or later, the writeup) page, discuss them with you, and revise. Run it as many times as you want, on either page, in any order.
+1. **`/doc-idea`**: start here with a topic or rough notes, and the parent Notion page the finished document will live under. Interviews you into a document contract, argument map, and ranked outline, then creates the idea page directly in Notion. No terminal approval step: reading and commenting on it in Notion is the pipeline's control point instead.
+2. **`/doc-feedback`**: read inline Notion comments on the idea (or later, the writeup) page, discuss them with you, and revise, or approve the idea page outright when you have nothing to change. This is the only path from `in-review` to `approved`. Run it as many times as you want, on either page, in any order.
 3. **`/doc-writeup`**: takes the approved idea, researches remaining gaps, runs a title-selection ceremony, drafts, runs skeptic/architect/editor review passes, scrubs the style, embeds every diagram. Ends with a writeup page.
 4. **`/doc-review`**: an independent quality gate before shipping: four roles, scored rubric, ready/not-ready verdict.
 5. **`/doc-publish`**: promotes the finished writeup page out of construction and into its final place under the parent page. Republishing after a later revision updates that same page in place.

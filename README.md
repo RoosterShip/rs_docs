@@ -41,7 +41,7 @@ Without the optional LaTeX layer, `/doc-export`'s PDF output falls back to a sim
 /doc-idea I want to propose moving backend service ownership to the game teams
 ```
 
-Give it the parent Notion page the finished document should live under (or answer when it asks). Answer the interview questions (one at a time, each with a recommended answer). Review and approve the generated idea page. Then:
+Give it the parent Notion page the finished document should live under (or answer when it asks). Answer the interview questions (one at a time, each with a recommended answer). It creates the idea page directly in Notion, no terminal approval step: read it there, leave comments if you want changes, then run `/doc-feedback` (even with zero comments, to approve it outright). Once it's approved:
 
 ```
 /doc-writeup
@@ -83,11 +83,11 @@ flowchart LR
 - **An argument map**: top-3 ranked goals, ranked constraints, the recommendation, the causal link from each goal to it, and the strongest credible alternative. If the recommendation doesn't follow from the goals, you hear about it here, not after five pages are drafted.
 - **A ranked outline**: recommendation on page one, background pushed to the appendix, diagram placements marked (as planning notes; nothing renders yet).
 
-Your approval of the idea page is the pipeline's control point. A beautifully written draft of a strategically wrong outline is wasted work, so the outline gets approved first.
+The idea page is created directly in Notion, with no terminal approval step: `/doc-idea` never asks you to approve it in the conversation. Reading and commenting on it in Notion, via `/doc-feedback`, is the pipeline's control point instead. A beautifully written draft of a strategically wrong outline is wasted work, so the outline gets reviewed there first.
 
 ### 2. Feedback: read comments, discuss, revise
 
-`/doc-feedback` works on either the idea page or the writeup page. It reads every unresolved inline comment, correlates each to the section it targets, and discusses the feedback with you section by section before changing anything: a comment is a starting point for a conversation, not an instruction to auto-apply. Once you've agreed on what to do, it revises the page and replies to each addressed comment so you know what happened (there's no API to mark a Notion comment resolved, so you close the thread yourself once you're satisfied).
+`/doc-feedback` works on either the idea page or the writeup page. It reads every unresolved inline comment, correlates each to the section it targets, and discusses the feedback with you section by section before changing anything: a comment is a starting point for a conversation, not an instruction to auto-apply. Once you've agreed on what to do, it revises the page and replies to each addressed comment so you know what happened (there's no API to mark a Notion comment resolved, so you close the thread yourself once you're satisfied). For the idea page specifically, this is also the only path from `in-review` to `approved`: run it even with nothing to discuss, and it asks whether you're ready to approve.
 
 Run it as many times as you want, on either page, in any order. Changed your mind after publishing? Run it on the idea page again, then `/doc-writeup` again: it drafts a fresh writeup from the revised idea without disturbing what's already shipped.
 
@@ -121,8 +121,8 @@ The result lands as a writeup page in Notion and must pass the first-page test: 
 | Skill | What it does |
 |---|---|
 | `/doc-help` | The map: where you are in the pipeline and what to run next |
-| `/doc-idea` | Interview → contract, argument map, ranked outline, an idea page awaiting your approval |
-| `/doc-feedback` | Read inline Notion comments on the idea or writeup page, discuss, revise |
+| `/doc-idea` | Interview → contract, argument map, ranked outline, created directly as a Notion idea page |
+| `/doc-feedback` | Read inline Notion comments, discuss, revise, and approve the idea page |
 | `/doc-writeup` | Approved idea → title ceremony, researched, reviewed, scrubbed writeup page |
 | `/doc-review` | Four-role review of any document; ready/not-ready verdict |
 | `/doc-publish` | Finished writeup page → shipped to its place under the parent page |

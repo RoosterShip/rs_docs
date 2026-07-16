@@ -55,10 +55,11 @@ A document can pass every other editor check and still fail a skimming reader. F
 - A major section with no deck line where the section is dense enough to need one, or the opposite: a deck-style bold lead on every paragraph, which stops signaling anything
 - Callout or bold-lead overuse: if most lines are bolded, none of them are
 
-A document can also pass every content check and still look like a wall of text. Flag the visual failures separately:
+A document can also pass every content check and still look like a wall of text. Run `/doc-style`'s density checklist directly, item by item, pass/fail; the checks below are the same standard, restated as findings:
 
-- A bold label welded to several sentences of explanation on the same line, past what a short run-in can carry (a one-sentence run-in like "**Cost.** Three replicas minimum." is fine; a paragraph's worth welded to the same bold lead is not, and should become a real heading with a deck line instead)
-- Any paragraph longer than about four or five lines, or any unbroken text slab with no paragraph or section break
+- A bold label sharing a line with its explanation, at any length (a pure key/value pair like "**Status:** in-review" is the only exception): the label goes on its own line, the explanation beneath it as a nested sub-bullet or the next block; if the content is substantial enough to be its own scannable chunk, it should be a real heading with a deck line instead
+- Any paragraph longer than about three lines, or any unbroken text slab with no paragraph or section break
+- A takeaways or summary label with its explanation running past one line beneath it, or a load-bearing line buried mid-paragraph instead of standing alone
 - Equal spacing within and between groups: if the gap around a paragraph looks the same as the gap around a whole section, there's no visible proximity hierarchy and the structure isn't landing
 - An em-dash used where a comma, colon, semicolon, or parentheses would read more naturally. This is the existing AI-TELLS rule; generation keeps violating it, so check it explicitly rather than trusting the earlier style pass caught every instance
 
@@ -68,6 +69,7 @@ A document can also misuse lists in either direction, burying points that should
 - An orphaned single bullet: a one-item list that should just be a sentence
 - Non-parallel items, or mixed end-punctuation within one list (some items sentences with periods, others fragments without)
 - A numbered list where the order, sequence, or count doesn't matter, or a bulleted list where it does
+- Nesting past two levels, or a list past seven items with no grouping or split
 - Over-listing: a section that is nearly all bullets with no connective prose tying them into an argument
 
 A document can also get its headings and tables wrong even when the prose underneath is solid. Flag:
@@ -75,7 +77,7 @@ A document can also get its headings and tables wrong even when the prose undern
 - A heading written as a long assertion or claim, or the opposite: a vague one-word label ("Overview", "Background") that isn't descriptive enough to scan
 - A bold line dressed up to look like a heading, or a real heading used for emphasis that doesn't belong in the outline
 - A skipped heading level, two headings stacked with no content between them, or heading depth beyond H4
-- A table cell running past about two sentences, or a table used where a list or a paragraph of prose would carry the same content more directly
+- A table cell running past about one short sentence or a fragment, or a table used where a list or a paragraph of prose would carry the same content more directly
 
 A document can also misuse diagrams, in either direction. Flag:
 

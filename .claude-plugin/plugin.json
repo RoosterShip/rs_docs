@@ -1,6 +1,6 @@
 {
   "name": "rs-docs",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "A Notion-native document production pipeline: idea interviews, inline-comment feedback loops, argument-mapped writeups, four-role reviews, validated Mermaid diagrams, and export to PDF or markdown.",
   "author": {
     "name": "Chris Jimison",

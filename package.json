@@ -1,6 +1,6 @@
 {
   "name": "rs-docs",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "private": true,
   "description": "Roostership documentation skills for Claude Code: a Notion-native pipeline of idea interviews, feedback loops, argument-mapped writeups, four-role reviews, validated Mermaid diagrams, and export to PDF or markdown.",
   "license": "MIT",

@@ -37,11 +37,11 @@ Done when: every outline section is drafted, every recommendation traces to a ra
 
 ## 5. Create the writeup page
 
-Process every diagram fence in the draft: validate it per `/doc-mermaid`, then follow `/doc-notion`'s "Embedding a diagram" procedure (render to SVG, upload, splice the image reference in) to swap each fence for its rendered embed. No fence survives into Notion.
+Validate every diagram fence in the draft per `/doc-mermaid`. By default, a validated fence stays exactly as it is: Notion renders `mermaid` code blocks natively, so nothing needs converting. Reach for `/doc-notion`'s "Embedding a diagram" fallback (render to SVG, upload, splice in the image) only when a specific diagram needs custom theming, brand colors, or is heading toward a high-fidelity PDF export; that's a deliberate choice per diagram, not the default move.
 
-With the draft now fence-free, use `/doc-notion`'s "Add the writeup" procedure to create `<Title> - writeup` (the chosen title) under the idea page's construction page, with `Status: in-review`, `Related pages: Source idea → <idea page URL>`, and the drafted content. Patch the idea page's `Related pages` line to add `Writeup → <writeup page URL>`.
+Use `/doc-notion`'s "Add the writeup" procedure to create `<Title> - writeup` (the chosen title) under the idea page's construction page, with `Status: in-review`, `Related pages: Source idea → <idea page URL>`, and the drafted content. Patch the idea page's `Related pages` line to add `Writeup → <writeup page URL>`.
 
-Done when: the writeup page exists in Notion with every diagram embedded as an image, and the idea page links to it.
+Done when: the writeup page exists in Notion with every diagram either a native mermaid block or, where deliberately chosen, an embedded image, and the idea page links to it.
 
 ## 6. Critique
 
@@ -57,9 +57,9 @@ Done when: each finding is resolved or explicitly waived by the user.
 
 ## 8. Polish
 
-Run the `/doc-review` editor pass, then the full `/doc-style` scrub: every line checked against AI-TELLS, every benefit claim against GENERIC-CLAIMS, and a final standalone-reading check for conversational residue. Apply fixes the same way as step 7.
+Run the `/doc-review` editor pass, then the full `/doc-style` scrub: every line checked against AI-TELLS, every benefit claim against GENERIC-CLAIMS, and a final standalone-reading check for conversational residue. Then run `/doc-style`'s density checklist as its own pass, section by section: it's pass/fail, not a vibe check, and it's what usually separates a document that reads well in the terminal from one that actually reads well in Notion. Apply fixes the same way as step 7.
 
-Done when: a complete read yields zero style hits and nothing that requires the conversation to understand.
+Done when: a complete read yields zero style hits, the density checklist passes on every section, and nothing requires the conversation to understand.
 
 ## 9. The first-page, skim, and squint tests
 

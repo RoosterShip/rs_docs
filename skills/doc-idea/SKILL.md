@@ -1,15 +1,15 @@
 ---
 name: doc-idea
-description: Interview your way from a rough idea to an approved Notion idea page (contract, argument map, and ranked outline).
+description: Interview your way from a rough idea to a Notion idea page (contract, argument map, and ranked outline), ready for you to review and comment on in Notion.
 disable-model-invocation: true
 argument-hint: "[topic, or paths to rough notes] [parent Notion page]"
 ---
 
-# From idea to approved idea page
+# From idea to a reviewable idea page
 
-Produce an approved idea page in Notion: a document contract, an argument map, and a ranked outline the user approves before any prose is written. The idea page is where a weak document gets fixed cheaply. A beautifully written draft of a strategically wrong outline is wasted work.
+Produce a Notion idea page: a document contract, an argument map, and a ranked outline. Create it directly in Notion so it gets read and commented on properly there, not approved inside a terminal conversation. The idea page is where a weak document gets fixed cheaply. A beautifully written draft of a strategically wrong outline is wasted work.
 
-Do not draft the document. That is `/doc-writeup`'s job, and it requires the approved idea page this skill produces.
+Do not draft the document. That is `/doc-writeup`'s job, and it requires an idea page that has reached `Status: approved`, which happens in Notion via `/doc-feedback`, not in this skill.
 
 ## 1. Confirm Notion and resolve the parent
 
@@ -88,18 +88,14 @@ Each "why" names a mechanism and must pass a discriminating test: would a plausi
 
 Done when: no row is hand-wavy and every row passes the discriminating test.
 
-## 7. Write the ranked outline
+## 7. Write the ranked outline and create the idea page
 
 Build the outline from the type's skeleton: decision and recommendation on page one, sections ordered by the ranked goals, background pushed to the appendix. Mark where each diagram goes as a plain-text placeholder, choosing types per `/doc-mermaid`'s audience tiers. Nothing gets rendered yet; that's `/doc-writeup`'s job.
 
-Compose the full idea content in the layout defined by [IDEA-FORMAT.md](IDEA-FORMAT.md), with `Status: in-review`. Hold it in conversation; nothing is written to Notion until the gate below.
+Compose the full idea content in the layout defined by [IDEA-FORMAT.md](IDEA-FORMAT.md). Then, immediately, use `/doc-notion`'s "Start a document" procedure: create `<Title> - construction` under the resolved parent, then `<Title> - idea` under it, with `Status: in-review`. Don't hold the content back for a terminal approval step; the whole reason this pipeline works in Notion is that review happens there, not here.
 
-Done when: the outline traces every section to a contract or argument-map entry.
+Report the idea page's URL and tell the user plainly what happens next: read it in Notion, leave inline comments wherever they want something changed, then run `/doc-feedback`. That's also how the idea page gets approved, whether that takes a revision round or nothing more than confirming they're happy with zero comments.
 
-## 8. The gate
-
-Present the composed idea content to the user for approval. This is the control point that prevents a polished draft of the wrong document. Revise until they approve.
-
-On explicit approval: use `/doc-notion`'s "Start a document" procedure to create `<Title> - construction` under the resolved parent, then `<Title> - idea` under it, with `Status: approved`. Report the idea page's URL and point the user at `/doc-writeup`.
+Done when: the idea page exists in Notion with `Status: in-review`, the outline traces every section to a contract or argument-map entry, and the user has the URL.
 
 Done when: the idea page exists in Notion with `Status: approved`, because the user said so.
