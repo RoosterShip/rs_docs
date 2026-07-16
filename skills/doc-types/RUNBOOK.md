@@ -1,6 +1,6 @@
 # Runbook
 
-**Purpose**: get a procedure executed correctly by a stressed operator at 3 a.m. Pure instruction — no theory, no strategy, no persuasion. If background matters, link it; never inline it.
+**Purpose**: get a procedure executed correctly by a stressed operator at 3 a.m. Pure instruction: no theory, no strategy, no persuasion. If background matters, link it; never inline it.
 
 **Audience**: the on-call responder, possibly unfamiliar with the system, definitely short on patience.
 
@@ -17,7 +17,7 @@ runbook matches their situation. Include what it looks like when it's
 NOT this problem.
 
 ## Prerequisites
-Access, tools, and permissions needed — checked before starting, not
+Access, tools, and permissions needed, checked before starting, not
 discovered at step 7.
 
 ## Steps
@@ -35,6 +35,10 @@ How to undo the procedure if it makes things worse.
 Who to page when this runbook doesn't resolve it, and what to tell them.
 ```
 
+"When to use this" is the orient line for this format; there's no separate takeaways block, because a runbook isn't driving a decision, it's driving an action. Numbered steps put the critical path on the left edge, which is what an operator scanning under stress actually reads.
+
+**Layers**: single layer: a runbook has no on-demand layer in-document. Background that isn't needed to execute the procedure lives in a separate linked doc, never inlined.
+
 ## Intake questions
 
 - What alert or symptom leads here, and what confirms the diagnosis?
@@ -45,9 +49,9 @@ Who to page when this runbook doesn't resolve it, and what to tell them.
 
 ## Great vs. mediocre
 
-Mediocre: explains the architecture for two pages, then "restart the service as appropriate" — no verification, no rollback, no escalation.
+Mediocre: explains the architecture for two pages, then "restart the service as appropriate": no verification, no rollback, no escalation.
 
-Great: confirms the diagnosis first, every command pastes and runs, every risky step says what success looks like, and the operator always knows the next move — including when the next move is paging someone.
+Great: confirms the diagnosis first, every command pastes and runs, every risky step says what success looks like, and the operator always knows the next move, including when the next move is paging someone.
 
 **Fitting diagrams**: one flowchart if the procedure branches on a diagnosis; otherwise none.
 

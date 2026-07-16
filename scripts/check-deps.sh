@@ -48,6 +48,6 @@ echo
 if [ "$hard_missing" -eq 0 ]; then
   echo "hard dependencies satisfied."
 else
-  echo "$hard_missing hard dependency(ies) missing — run /doc-setup."
+  echo "$hard_missing hard dependency(ies) missing; run /doc-setup."
 fi
 exit "$hard_missing"

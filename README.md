@@ -1,50 +1,62 @@
 # rs-docs
 
-**A Claude Code plugin for writing technical documents that drive decisions — not just documents that read well.**
+**A Claude Code plugin for writing technical documents that drive decisions, live in Notion, and improve from real feedback.**
 
-Most LLM-generated docs have a familiar failure mode: the data is correct, the prose is smooth, and the document still doesn't work. Goals aren't ranked. The recommendation could be swapped for a different one without changing the benefits section. Tradeoffs are hidden. And the people who need to act on the document — often not engineers — can't skim it.
+Most LLM-generated docs have a familiar failure mode: the data is correct, the prose is smooth, and the document still doesn't work. Goals aren't ranked. The recommendation could be swapped for a different one without changing the benefits section. Tradeoffs are hidden. And the people who need to act on the document (often not engineers) can't skim it, and can't leave feedback anywhere except a chat window.
 
-rs-docs replaces "write me a doc" with a staged pipeline that forces the hard parts before any prose exists: what decision is this document driving, who decides, what should the reader do after reading, and does the recommendation actually follow from the goals. Then it drafts, attacks its own draft through four review roles, scrubs the writing until it doesn't read like a machine wrote it, validates every diagram, and publishes to PDF or Notion.
+rs-docs replaces "write me a doc" with a staged pipeline, working live in Notion so the people reviewing it can read it properly and comment inline instead of over your shoulder in a terminal. It forces the hard parts before any prose exists: what decision is this document driving, who decides, what should the reader do after reading, and does the recommendation actually follow from the goals. Then it drafts, attacks its own draft through four review roles, scrubs the writing until it doesn't read like a machine wrote it, embeds every diagram, reads back whatever comments you leave and discusses them with you before revising, and ships the finished page to its place in your Notion workspace. Export to PDF or markdown whenever you need a file.
 
 ---
 
 ## Installation
 
-Requires [Claude Code](https://claude.com/claude-code).
+Requires [Claude Code](https://claude.com/claude-code) and a connected Notion MCP server (for example, the claude.ai Notion connector). Notion is required, not optional: the pipeline's idea and writeup stages work directly in your Notion workspace.
 
 ```
 /plugin marketplace add RoosterShip/rs_docs
 /plugin install rs-docs@roostership
 ```
 
-Then run the one-time toolchain setup:
+Then run the one-time setup:
 
 ```
 /doc-setup
 ```
 
-This installs and verifies the publishing dependencies:
+This confirms the Notion connection and installs the local toolchain:
 
 | Dependency | Needed for | Install |
 |---|---|---|
+| A connected Notion MCP server | The whole pipeline (required) | Connect one in your Claude Code session |
 | Node.js + mermaid-cli | Diagram validation (required) | `npm i -g @mermaid-js/mermaid-cli` |
 | chrome-headless-shell | mermaid-cli's renderer (required, one-time ~150MB) | `npx puppeteer browsers install chrome-headless-shell` |
-| pandoc + tectonic | Print-grade PDFs (optional) | `brew install pandoc tectonic` |
+| pandoc + tectonic | Print-grade PDF export (optional) | `brew install pandoc tectonic` |
 | Eisvogel template | PDF cover page, TOC, headers (optional) | fetched by `/doc-setup` |
 
-Without the optional LaTeX layer, PDF output falls back to a simpler md-to-pdf pipeline. Everything else works the same.
+Without the optional LaTeX layer, `/doc-export`'s PDF output falls back to a simpler md-to-pdf pipeline. Everything else works the same.
 
 ## Quick start
 
 ```
-/doc-concept I want to propose moving backend service ownership to the game teams
+/doc-idea I want to propose moving backend service ownership to the game teams
 ```
 
-Answer the interview questions (one at a time, each with a recommended answer). Review and approve the generated concept file. Then:
+Give it the parent Notion page the finished document should live under (or answer when it asks). Answer the interview questions (one at a time, each with a recommended answer). Review and approve the generated idea page. Then:
 
 ```
-/doc-writeup docs/service-ownership
-/doc-publish docs/service-ownership/service-ownership.md pdf
+/doc-writeup
+```
+
+Once it's drafted and passed its own review passes, leave comments directly in the Notion page if you want changes:
+
+```
+/doc-feedback
+```
+
+And when it's ready:
+
+```
+/doc-publish
 ```
 
 Lost at any point: `/doc-help` shows the map.
@@ -53,44 +65,54 @@ Lost at any point: `/doc-help` shows the map.
 
 ```mermaid
 flowchart LR
-  A["Idea or<br/>rough notes"] --> B["/doc-concept<br/>interview"]
-  B --> C{"You approve<br/>the concept?"}
-  C -->|"revise"| B
+  A["Idea or<br/>rough notes"] --> B["/doc-idea<br/>interview"]
+  B --> C{"Approve the<br/>idea page?"}
+  C -->|"/doc-feedback"| B
   C -->|"yes"| D["/doc-writeup<br/>draft + review passes"]
   D --> E["/doc-review<br/>independent gate"]
-  E --> F["/doc-publish<br/>PDF or Notion"]
+  E -->|"/doc-feedback"| D
+  E -->|"ready"| F["/doc-publish<br/>ship to parent page"]
+  F -.->|"/doc-export"| G["PDF or markdown"]
 ```
 
-### 1. Concept — fix the argument while it's cheap
+### 1. Idea: fix the argument while it's cheap
 
-`/doc-concept` interviews you into three artifacts, written to `docs/<slug>/concept.md`:
+`/doc-idea` interviews you into an idea page in Notion, under a construction page beneath the parent you give it:
 
-- **A document contract** — audience (primary, secondary, and who it gets forwarded to), decision owner, the decision needed, and the single most important field: *what should the reader do after reading*. "Approve moving service ownership to game teams" works; "understand the system" produces a vague document.
-- **An argument map** — top-3 ranked goals, ranked constraints, the recommendation, the causal link from each goal to it, and the strongest credible alternative. If the recommendation doesn't follow from the goals, you hear about it here — not after five pages are drafted.
-- **A ranked outline** — recommendation on page one, background pushed to the appendix, diagram placements marked.
+- **A document contract**: audience (primary, secondary, and who it gets forwarded to), decision owner, the decision needed, and the single most important field: *what should the reader do after reading*. "Approve moving service ownership to game teams" works; "understand the system" produces a vague document.
+- **An argument map**: top-3 ranked goals, ranked constraints, the recommendation, the causal link from each goal to it, and the strongest credible alternative. If the recommendation doesn't follow from the goals, you hear about it here, not after five pages are drafted.
+- **A ranked outline**: recommendation on page one, background pushed to the appendix, diagram placements marked (as planning notes; nothing renders yet).
 
-Your approval of the concept is the pipeline's control point. A beautifully written draft of a strategically wrong outline is wasted work, so the outline gets approved first.
+Your approval of the idea page is the pipeline's control point. A beautifully written draft of a strategically wrong outline is wasted work, so the outline gets approved first.
 
-### 2. Writeup — draft, then survive review
+### 2. Feedback: read comments, discuss, revise
 
-`/doc-writeup` researches the concept's open evidence gaps, drafts section by section from the approved outline, and then turns on itself:
+`/doc-feedback` works on either the idea page or the writeup page. It reads every unresolved inline comment, correlates each to the section it targets, and discusses the feedback with you section by section before changing anything: a comment is a starting point for a conversation, not an instruction to auto-apply. Once you've agreed on what to do, it revises the page and replies to each addressed comment so you know what happened (there's no API to mark a Notion comment resolved, so you close the thread yourself once you're satisfied).
 
-- **Skeptic and architect passes** find unsupported claims, generic benefits, missing risks, and recommendations that don't follow — each finding comes with a specific fix.
+Run it as many times as you want, on either page, in any order. Changed your mind after publishing? Run it on the idea page again, then `/doc-writeup` again: it drafts a fresh writeup from the revised idea without disturbing what's already shipped.
+
+### 3. Writeup: draft, then survive review
+
+`/doc-writeup` researches the idea's open evidence gaps, runs a title-selection ceremony (five candidates against a real title-writing rule, or your own), drafts section by section from the approved outline, and then turns on itself:
+
+- **Skeptic and architect passes** find unsupported claims, generic benefits, missing risks, and recommendations that don't follow; each finding comes with a specific fix.
 - **An editor pass and style scrub** remove the tells that make readers dismiss text as AI-written (the banned vocabulary and constructions live in the plugin, with replacement moves for each).
 - **A standalone-reading check** guarantees the document never references the conversation that produced it.
-- **Diagram validation** runs every Mermaid block through a real parser — no more broken diagrams from an unquoted parenthesis or a node named `end`.
+- **Diagram validation** runs every Mermaid block through a real parser before it's ever embedded: no more broken diagrams from an unquoted parenthesis or a node named `end`.
 
-The result lands at `docs/<slug>/<slug>.md` and must pass the first-page test: a busy reader can answer *why am I reading this, what decision is requested, what's the recommendation, why is it better than the alternatives, and what are the tradeoffs* — from page one alone.
+The result lands as a writeup page in Notion and must pass the first-page test: a busy reader can answer *why am I reading this, what decision is requested, what's the recommendation, why is it better than the alternatives, and what are the tradeoffs*, from page one alone.
 
-### 3. Review — an independent gate
+### 4. Review: an independent gate
 
-`/doc-review` grades any document (pipeline-produced or not) through four sequential roles — strategist, architect, skeptic, editor — against a scored rubric, and returns a **ready / not ready** verdict with findings ranked by severity. Point it at documents you wrote by hand; it doesn't care who the author was.
+`/doc-review` grades any document (a Notion page, pipeline-produced or not, or a markdown file) through four sequential roles (strategist, architect, skeptic, editor) against a scored rubric, and returns a **ready / not ready** verdict with findings ranked by severity. Point it at documents you wrote by hand; it doesn't care who the author was.
 
-### 4. Publish
+### 5. Publish: ship it
 
-`/doc-publish <doc> pdf` renders every diagram to SVG and builds a professional PDF — cover page, table of contents, numbered sections — via pandoc and the Eisvogel template.
+`/doc-publish` promotes the finished writeup page out of construction and into its final place directly under the parent page you gave `/doc-idea`, dropping the working-page suffix from its title. The construction page (holding the idea page and the working history) moves to sit under the newly published page instead of cluttering the parent. Nothing is deleted; republishing after a later revision just updates the shipped page's content in place.
 
-`/doc-publish <doc> notion` publishes through whatever Notion MCP tools are connected in your session. Diagrams are pre-rendered to PNG (Notion doesn't render mermaid code blocks), long content is chunked to the API's limits, and the result is verified after upload.
+### 6. Export: get a file
+
+`/doc-export` converts any Notion page to a PDF and/or a markdown file. Images are downloaded and localized immediately (Notion's image URLs are signed and expire), so the export is a durable snapshot, not a page that breaks in an hour. The PDF path renders via pandoc and the Eisvogel template when the LaTeX layer is installed.
 
 ## Skills reference
 
@@ -99,19 +121,22 @@ The result lands at `docs/<slug>/<slug>.md` and must pass the first-page test: a
 | Skill | What it does |
 |---|---|
 | `/doc-help` | The map: where you are in the pipeline and what to run next |
-| `/doc-concept` | Interview → contract, argument map, ranked outline awaiting your approval |
-| `/doc-writeup` | Approved concept → researched, reviewed, scrubbed, validated document |
+| `/doc-idea` | Interview → contract, argument map, ranked outline, an idea page awaiting your approval |
+| `/doc-feedback` | Read inline Notion comments on the idea or writeup page, discuss, revise |
+| `/doc-writeup` | Approved idea → title ceremony, researched, reviewed, scrubbed writeup page |
 | `/doc-review` | Four-role review of any document; ready/not-ready verdict |
-| `/doc-publish` | Finished doc → professional PDF or Notion page |
-| `/doc-setup` | One-time toolchain install and audit |
+| `/doc-publish` | Finished writeup page → shipped to its place under the parent page |
+| `/doc-export` | Any Notion page → PDF and/or markdown file |
+| `/doc-setup` | Confirms the Notion connection; one-time local toolchain install and audit |
 
 ### The model reaches these on its own
 
 | Skill | What it holds |
 |---|---|
 | `doc-types` | Eleven document templates: skeletons, intake questions, review emphases |
-| `doc-style` | Prose doctrine: BLUF, layered reading, assertion headings, the AI-tells scrub |
-| `doc-mermaid` | Diagram selection by audience tier, syntax pitfalls, validation |
+| `doc-style` | Prose doctrine: BLUF, layered reading, whitespace, lists, headings with deck lines, title writing, the AI-tells scrub |
+| `doc-mermaid` | Diagram type selection, syntax pitfalls, validation |
+| `doc-notion` | Notion page mechanics: the page tree, content limits, diagram embedding, reading comments |
 | `doc-interviewing` | The interview primitive: one question at a time, recommended answer first |
 
 ## Document types
@@ -134,14 +159,22 @@ Each type ships with a skeleton, type-specific intake questions, a great-vs-medi
 
 ## Where documents live
 
-The pipeline works inside whatever project you run it in:
+Notion is the working medium. Per document, three pages, named by suffix on the document's title:
+
+```
+<root parent>                    # the Notion page you give /doc-idea
+└── <Title> - construction       # working scaffold; nests under the published page once shipped
+    ├── <Title> - idea           # doc-idea writes it, doc-feedback revises it
+    └── <Title> - writeup        # doc-writeup creates it; doc-publish promotes it to the root parent
+```
+
+`docs/<slug>/` in your project is only ever `/doc-export`'s output location:
 
 ```
 docs/<slug>/
-├── concept.md      # the approved contract, argument map, and outline
-├── <slug>.md       # the final document
-├── assets/         # rendered diagrams
-└── <slug>.pdf      # published output
+├── <slug>.md       # markdown export, if requested
+├── assets/         # localized diagram and image files
+└── <slug>.pdf      # PDF export, if requested
 ```
 
 ## Repository layout
@@ -149,14 +182,14 @@ docs/<slug>/
 ```
 .claude-plugin/     # marketplace + plugin manifests
 skills/             # one directory per skill (SKILL.md + reference files)
-scripts/            # check-deps, validate-mermaid, render-mermaid, build-pdf
+scripts/            # check-deps, validate-mermaid, render-mermaid, build-pdf, localize-notion-assets
 NOTES.md            # the source doctrine the skills derive from
 CLAUDE.md           # repo conventions and invariants
 ```
 
 ## Design lineage
 
-The skill architecture follows the conventions of [Matt Pocock's skills plugin](https://github.com/mattpocock/skills) — short skills with checkable completion criteria, reference material behind progressive disclosure, and a router. The document doctrine draws on the Minto Pyramid Principle, BLUF, the Diátaxis framework, Google's design-doc and SRE postmortem practices, Amazon's narrative formats, and Nygard/MADR decision records.
+The skill architecture follows the conventions of [Matt Pocock's skills plugin](https://github.com/mattpocock/skills): short skills with checkable completion criteria, reference material behind progressive disclosure, and a router. The document doctrine draws on the Minto Pyramid Principle, BLUF, the Diátaxis framework, Google's design-doc and SRE postmortem practices, Amazon's narrative formats, and Nygard/MADR decision records.
 
 ## License
 

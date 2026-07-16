@@ -9,7 +9,7 @@
     {
       "name": "rs-docs",
       "source": "./",
-      "description": "A document production pipeline for great technical docs — concept interviews, argument-mapped writeups, four-role reviews, validated Mermaid diagrams, and publishing to PDF or Notion.",
+      "description": "A Notion-native document production pipeline: idea interviews, inline-comment feedback loops, argument-mapped writeups, four-role reviews, validated Mermaid diagrams, and export to PDF or markdown.",
       "category": "documentation",
       "keywords": ["documentation", "technical-writing", "decision-docs", "mermaid", "pdf", "notion"]
     }

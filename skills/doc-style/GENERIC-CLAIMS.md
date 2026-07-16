@@ -1,6 +1,6 @@
 # Generic claims that need a mechanism
 
-These phrases could justify any architecture, which is why they justify none. A claim earns its place by naming the mechanism: what specifically changes, for whom, by how much. If no mechanism exists, the claim is decoration — cut it.
+These phrases could justify any architecture, which is why they justify none. A claim earns its place by naming the mechanism: what specifically changes, for whom, by how much. If no mechanism exists, the claim is decoration; cut it.
 
 The test: could this sentence appear unchanged in a proposal for the opposite recommendation? If yes, rewrite or delete.
 

@@ -40,13 +40,15 @@ Score each category pass/fail with one line of quoted evidence. A document is **
 - The main body stays on the decision; background lives in the appendix.
 - A busy reader gets the recommendation in the 30-second layer and the whole argument from headings and first sentences alone.
 - The document matches its type's skeleton and review emphasis (per `/doc-types`).
+- The opening is an orient line plus a takeaways block, not a prose-paragraph summary (narrative formats exempt by design, see the type's file).
+- Every major heading carries a one-line deck stating its claim, except a section short enough that its topic sentence already does the job.
 
 ## Language
 
 - Prose is direct: short sentences, active voice, quantified claims.
 - No hits against `/doc-style`'s AI-tells or generic-claims lists.
-- Headings are assertions in sentence case.
-- The document stands alone — zero references to the conversation that produced it.
+- Headings are short descriptive noun phrases in sentence case, each with a deck line carrying its claim.
+- The document stands alone: zero references to the conversation that produced it.
 
 ## Diagrams
 

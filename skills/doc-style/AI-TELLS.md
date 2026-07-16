@@ -1,6 +1,6 @@
 # AI tells
 
-Patterns that make readers dismiss a document as machine-written. Scan every line of a finished draft against this file. When a line hits, apply the replacement move — rewrite the whole sentence rather than swapping one word for a synonym.
+Patterns that make readers dismiss a document as machine-written. Scan every line of a finished draft against this file. When a line hits, apply the replacement move: rewrite the whole sentence rather than swapping one word for a synonym.
 
 ## Vocabulary
 
@@ -36,7 +36,7 @@ Replace each of these with a plain, specific alternative. If the sentence says n
 | Trailing "-ing" summary clauses ("…, highlighting the importance of collaboration") | End the sentence at the fact. If the implication matters, give it its own sentence with evidence. |
 | Paragraphs opening Additionally / Moreover / Furthermore | Delete the connector; if two paragraphs need glue, the second's topic sentence should supply the logic. |
 | Bullet lists where every item is **Bold term:** followed by a sentence restating the term | Prose, or a table, or bullets without the bold-restate pattern. |
-| Em-dash used where a comma or parenthesis is natural, or several per paragraph | Comma, parenthesis, or two sentences. |
+| Em-dash, anywhere, for any reason | Banned outright, not just when overused. Use a comma, colon, semicolon, parentheses, or split into two sentences. |
 | Title Case In Headings | Sentence case. |
 | "In conclusion", "In summary" openers | Cut. A decision doc ends on next steps, not a recap. |
 | Formulaic closers ("Despite these challenges, X is well positioned to…") | End on the concrete next step or open question. |

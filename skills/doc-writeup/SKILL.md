@@ -1,64 +1,72 @@
 ---
 name: doc-writeup
-description: Turn an approved concept into the finished document — gap research, draft, review passes, style scrub, validated diagrams.
+description: Turn an approved idea page into the finished writeup page in Notion (gap research, title selection, draft, review passes, style scrub, embedded diagrams).
 disable-model-invocation: true
-argument-hint: "[docs/<slug> or path to concept.md]"
+argument-hint: "[idea page URL]"
 ---
 
-# From approved concept to finished document
+# From approved idea to finished writeup page
 
-Produce `docs/<slug>/<slug>.md`: the final document, drafted from the approved outline and hardened by review passes. The thinking already happened in the concept; this skill's job is faithful, well-crafted execution of it.
+Produce the finished writeup page in Notion, drafted from the approved idea and hardened by review passes. The thinking already happened in the idea page; this skill's job is faithful, well-crafted execution of it.
 
-## 1. Load the approved concept
+## 1. Load the approved idea page
 
-Find `docs/<slug>/concept.md` with `status: approved`. Missing or still `in-review` — send the user to `/doc-concept` and stop; drafting without the approved outline recreates exactly the weak documents this pipeline exists to prevent. If discussion since approval has changed the recommendation or priorities, update the concept and re-present the outline for fresh approval first.
+Run `/doc-notion`'s connectivity check, then fetch the idea page. Require `Status: approved`. Missing or still `in-review`: send the user to `/doc-idea` or `/doc-feedback` and stop; drafting without the approved outline recreates exactly the weak documents this pipeline exists to prevent. If discussion since approval has changed the recommendation or priorities, send the user to `/doc-feedback` on the idea page first and re-check its status before continuing.
 
-Done when: an approved, current concept is loaded.
+Done when: an approved, current idea page is loaded.
 
 ## 2. Close the evidence gaps
 
-Work the concept's "Open items for writeup" list. Facts come from legwork — the codebase, existing docs, the web. Decisions still open go to the user through a `/doc-interviewing` session.
+Work the idea page's "Open items for writeup" list. Facts come from legwork: the codebase, existing docs, the web. Decisions still open go to the user through a `/doc-interviewing` session.
 
 Done when: every listed gap is resolved, converted to an explicitly marked assumption, or moved to the document's Open Questions.
 
-## 3. Draft
+## 3. Choose the title
 
-Write section by section from the outline, in the type's skeleton from `/doc-types`, applying `/doc-style` as you write — layered structure and clean prose are drafted in, not patched on. [SECTION-GUIDANCE.md](SECTION-GUIDANCE.md) shows the weak-vs-strong pattern for each section of a decision-driving document. Write diagrams at the outline's marked points following `/doc-mermaid`.
+The idea page carries a working title only. Now that the content is settled, generate 5 candidate titles against `/doc-style`'s title rule (a label, not a thesis: one clause, at most one colon, 4-8 words, front-loaded), each drawing on the idea's recommendation and decision from a different angle. Present them to the user as options, plus an explicit offer to supply their own instead.
 
-Write for a reader with no access to this conversation: the document introduces its own context and never references the discussion that produced it.
+Done when: one title is chosen, either from the candidates or from the user.
 
-Done when: every outline section is drafted and every recommendation traces to a ranked goal.
+## 4. Draft
 
-## 4. Critique
+Write section by section from the idea's outline, in the type's skeleton from `/doc-types`, applying `/doc-style` as you write: layered structure and clean prose are drafted in, not patched on. [SECTION-GUIDANCE.md](SECTION-GUIDANCE.md) shows the weak-vs-strong pattern for each section of a decision-driving document. Place diagrams at the outline's marked points as mermaid fences, choosing types per `/doc-mermaid`'s audience tiers; they get validated and embedded as images in the next step, not before.
 
-Invoke `/doc-review` in findings-only mode for the skeptic and architect passes, judged against the concept's contract.
+Write for a reader with no access to this conversation: the document introduces its own context and never references the discussion that produced it. Hold the full draft in conversation; nothing is written to Notion yet.
+
+Done when: every outline section is drafted, every recommendation traces to a ranked goal, and every planned diagram exists as a mermaid fence.
+
+## 5. Create the writeup page
+
+Process every diagram fence in the draft: validate it per `/doc-mermaid`, then follow `/doc-notion`'s "Embedding a diagram" procedure (render to SVG, upload, splice the image reference in) to swap each fence for its rendered embed. No fence survives into Notion.
+
+With the draft now fence-free, use `/doc-notion`'s "Add the writeup" procedure to create `<Title> - writeup` (the chosen title) under the idea page's construction page, with `Status: in-review`, `Related pages: Source idea → <idea page URL>`, and the drafted content. Patch the idea page's `Related pages` line to add `Writeup → <writeup page URL>`.
+
+Done when: the writeup page exists in Notion with every diagram embedded as an image, and the idea page links to it.
+
+## 6. Critique
+
+Invoke `/doc-review` in findings-only mode for the skeptic and architect passes, against the live writeup page, judged against the idea page's contract.
 
 Done when: a findings list exists, each finding with a specific fix.
 
-## 5. Rewrite the substance
+## 7. Rewrite the substance
 
-Fix every finding, or record with the user why it stands. Substance first — polish waits until the argument survives.
+Fix every finding, or record with the user why it stands, applying `/doc-notion`'s targeted-vs-pervasive rule to update the page. Substance first: polish waits until the argument survives.
 
 Done when: each finding is resolved or explicitly waived by the user.
 
-## 6. Polish
+## 8. Polish
 
-Run the `/doc-review` editor pass, then the full `/doc-style` scrub: every line checked against AI-TELLS, every benefit claim against GENERIC-CLAIMS, and a final standalone-reading check for conversational residue.
+Run the `/doc-review` editor pass, then the full `/doc-style` scrub: every line checked against AI-TELLS, every benefit claim against GENERIC-CLAIMS, and a final standalone-reading check for conversational residue. Apply fixes the same way as step 7.
 
 Done when: a complete read yields zero style hits and nothing that requires the conversation to understand.
 
-## 7. Validate the diagrams
+## 9. The first-page, skim, and squint tests
 
-```
-${CLAUDE_PLUGIN_ROOT}/scripts/validate-mermaid.sh docs/<slug>/<slug>.md
-```
+Fetch the writeup page fresh and confirm a busy reader can answer, from the first page alone: why am I reading this; what decision is requested; what is the recommendation; why is it better than the alternatives; what are the main tradeoffs. Then run the skim test from `/doc-style`: read only the headings, their deck lines, and first sentences, top to bottom, skipping everything else. That pass alone must still convey the whole argument. If it doesn't, the gap is a heading, deck, or topic sentence carrying no signal, not a missing paragraph.
 
-Fix failures per `/doc-mermaid` and re-run.
+Then run the squint test. Look at the page without reading a single word: does it look like distinct chunks with clear breaks, or a gray wall? A document that passes the first-page and skim tests can still fail this one if labels are welded to their explanations, paragraphs run long, or nothing marks where one idea ends and the next begins. Fix per `/doc-style`'s whitespace rules before moving on.
 
-Done when: the script exits 0.
+Report the five answers and the skim-test and squint-test results to the user, with the writeup page's URL, and suggest an independent `/doc-review` or a `/doc-feedback` round before it ships with `/doc-publish`.
 
-## 8. The first-page test
-
-Confirm a busy reader can answer, from the first page alone: why am I reading this; what decision is requested; what is the recommendation; why is it better than the alternatives; what are the main tradeoffs. Report the five answers to the user, with the document's path, and suggest an independent `/doc-review` before it ships.
-
-Done when: all five answers come from page one and the user has the report.
+Done when: all five answers come from page one, the headings-decks-and-first-sentences pass conveys the whole argument, the page reads as distinct chunks at a glance, and the user has the report.

@@ -1,20 +1,10 @@
-# concept.md format
+# Idea page format
 
-The concept file at `docs/<slug>/concept.md` follows this layout exactly. `/doc-writeup` parses the frontmatter and drafts from the outline, so the structure is a contract, not a suggestion.
+The idea page's content follows this layout exactly. `/doc-writeup` and `/doc-feedback` parse it back from the page's Notion markdown, so the structure is a contract, not a suggestion.
+
+The Document Info block (`Status`, `Doc type`, `Slug`, `Parent page`, `Related pages`) goes first, per `/doc-notion`; its schema lives there, not here. Everything below follows it, in order:
 
 ```markdown
----
-status: in-review        # in-review | approved (only the user's approval flips this)
-doc_type: decision-memo  # matches a /doc-types entry
-slug: service-ownership
-title: Move backend service ownership to game teams
-audience: VP Engineering (decider); platform + game team leads (advisors)
-decision_owner: Jane Smith, VP Engineering
-approved_date:           # set when status flips to approved
----
-
-# Concept: <title>
-
 ## Contract
 
 | Field | Value |
@@ -51,9 +41,9 @@ approved_date:           # set when status flips to approved
 
 ## Prioritization
 
-**Must solve**: …
-**Should improve**: …
-**Nice to have**: …
+- **Must solve**: …
+- **Should improve**: …
+- **Nice to have**: …
 
 ## Traceability
 
@@ -64,14 +54,17 @@ approved_date:           # set when status flips to approved
 ## Outline
 
 One entry per section of the final document, in order. Each entry: the
-section heading written as an assertion, one line on what it must establish,
-and any planned diagram in [mermaid: <type> — <what it shows>] notation.
+section heading as a short descriptive noun phrase, its deck line (the
+claim that section must establish), and any planned diagram as a plain
+note, `[Diagram: <type>, <what it shows>]`, a placeholder only.
+`/doc-writeup` renders and embeds the real diagram; the idea page never
+holds an actual image.
 
 1. …
 2. …
 
 ## Open items for writeup
 
-Evidence gaps to research, questions still open — the work list
+Evidence gaps to research, questions still open: the work list
 /doc-writeup starts from.
 ```

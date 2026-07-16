@@ -1,52 +1,40 @@
 ---
 name: doc-publish
-description: Publish a finished document as a professional PDF or a Notion page with rendered diagrams.
+description: Ship a finished writeup page to its final home under the parent Notion page.
 disable-model-invocation: true
-argument-hint: "[doc path] [pdf|notion]"
+argument-hint: "[writeup page URL, or leave blank to infer]"
 ---
 
-# Publishing
+# Shipping
 
-Convert a finished markdown document into its shipped form. The document is the source of truth; publishing renders it without editing it.
+Move a finished writeup page out of construction and into its final place under the document's parent page. This skill never authors or edits content; that's `/doc-writeup` and `/doc-feedback`'s job. It only relocates and renames.
 
-## 1. Preflight
+## 1. Resolve the writeup page
 
-Run `${CLAUDE_PLUGIN_ROOT}/scripts/check-deps.sh`. On missing hard dependencies, send the user to `/doc-setup` and stop.
+Use the URL if given, otherwise infer it from the current conversation. Confirm with the user that it's ready to ship; a `/doc-review` or a final `/doc-feedback` round is worth suggesting first if neither has happened recently, but this skill doesn't enforce either as a hard gate.
 
-Confirm the target document exists; default to `docs/<slug>/<slug>.md` when the user gives a slug.
+Done when: one specific writeup page is confirmed as the target.
 
-Done when: dependencies pass and the document path is confirmed.
+## 2. Determine first publish or republish
 
-## 2. Validate diagrams
+Run `/doc-notion`'s connectivity check, then fetch the writeup page and walk up to its construction page's current parent. If that parent is the root parent named in the idea page's `Parent page` field, this is a first publish. If that parent is itself a page with `Status: published`, a document already shipped from this idea; this is a republish, and its target is that already-published parent page, not the writeup page you started from (this happens after a `/doc-writeup` "Redo" following a post-publish revision, per `/doc-notion`).
 
-```
-${CLAUDE_PLUGIN_ROOT}/scripts/validate-mermaid.sh <doc.md>
-```
+Done when: the publish type is known, and for a republish, the already-published target page is identified.
 
-A broken diagram fails louder in a PDF or a Notion page than in markdown. Fix per `/doc-mermaid` and re-run until exit 0.
+## 3a. First publish
 
-Done when: the script exits 0.
+Follow `/doc-notion`'s "Promote" procedure exactly: move the writeup page to the root parent named in its `Parent page` field (ask if that field is missing), rename it to drop the ` - writeup` suffix, flip `Status` to `published`, then move the construction page (still holding the idea page) to become a child of the now-promoted page.
 
-## 3a. PDF
+Done when: the promoted page lives directly under the root parent, and the construction page lives under the promoted page.
 
-```
-${CLAUDE_PLUGIN_ROOT}/scripts/build-pdf.sh <doc.md> [out.pdf]
-```
+## 3b. Republish
 
-The script renders every mermaid fence to SVG, then builds with pandoc + Eisvogel (cover page, table of contents, numbered sections) when the LaTeX layer is installed, falling back to md-to-pdf otherwise. If the document carries YAML frontmatter, `title`, `author`, `date`, and `subtitle` flow onto the cover page — offer to add them to the document before building.
+Follow `/doc-notion`'s "Republish" procedure: replace the already-published page's content (identified in step 2) with the content of the writeup page you started from. The published page's identity, URL, and position under the root parent don't change. The writeup page you started from is left as-is, part of the construction history.
 
-Done when: the PDF exists, opens, and the user has its path.
+Done when: the published page's content matches the current writeup.
 
-## 3b. Notion
+## 4. Report
 
-Check which Notion tools are connected in this session (MCP tools named `notion` or similar). None available — tell the user to connect a Notion MCP server (for example the claude.ai Notion connector) and stop.
+Give the user the final page's URL and confirm what changed: a first publish reports the new location and the relocated construction page; a republish confirms the content update.
 
-Notion does not render mermaid code blocks, so render diagrams first:
-
-```
-${CLAUDE_PLUGIN_ROOT}/scripts/render-mermaid.sh <doc.md> docs/<slug>/assets --format png
-```
-
-Then create the page from the `.rendered.md` copy, following the limits and block mappings in [NOTION.md](NOTION.md). Ask the user where the page belongs (parent page or database) before creating it.
-
-Done when: the page exists with all sections and rendered diagrams, and the user has its URL.
+Done when: the user has the URL and knows which path was taken.

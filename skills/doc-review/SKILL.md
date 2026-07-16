@@ -1,6 +1,6 @@
 ---
 name: doc-review
-description: Review a document against the quality rubric through four roles — strategist, architect, skeptic, editor. Use when the user asks to review, critique, or grade a document, or when another skill needs a review pass on a draft.
+description: Review a document against the quality rubric through four roles (strategist, architect, skeptic, editor). Use when the user asks to review, critique, or grade a document, or when another skill needs a review pass on a draft.
 ---
 
 # The four-role review
@@ -14,7 +14,7 @@ Two modes, chosen by who invoked you:
 
 ## 1. Establish what the document must do
 
-Identify the document type and the intended reader action. If `docs/<slug>/concept.md` exists beside the document, its contract is the ground truth; without one, infer both from the document and state your inference so the user can correct it. Load the matching type file from `/doc-types` and note its review emphasis.
+Accept either a Notion page (the common case, via `/doc-notion`) or a markdown file. Identify the document type and the intended reader action. If the page's `Related pages` field links a source idea page, that idea's contract is the ground truth; without one, infer both from the document and state your inference so the user can correct it. Load the matching type file from `/doc-types` and note its review emphasis.
 
 Done when: type, intended reader action, and review emphasis are stated.
 
@@ -26,7 +26,7 @@ Done when: each role has produced findings (or an explicit "no findings") with e
 
 ## 3. Score the rubric
 
-Score every category in [RUBRIC.md](RUBRIC.md) pass/fail, with one line of quoted evidence per score. The rubric covers decision clarity, prioritization, argument quality, evidence, alternatives, tradeoffs, structure, language — plus style compliance (BLUF present, layered readability, assertion headings, AI-tells absent) and diagram validity (`${CLAUDE_PLUGIN_ROOT}/scripts/validate-mermaid.sh` exits 0).
+Score every category in [RUBRIC.md](RUBRIC.md) pass/fail, with one line of quoted evidence per score. The rubric covers decision clarity, prioritization, argument quality, evidence, alternatives, tradeoffs, structure, language, plus style compliance (orient line and takeaways block present, layered/skimmable readability, short descriptive headings with deck lines, AI-tells absent) and diagram validity. For a markdown file with live mermaid fences, that means `${CLAUDE_PLUGIN_ROOT}/scripts/validate-mermaid.sh` exits 0; for a Notion page, diagrams are already rendered images by the time they're embedded, so this instead confirms every diagram is present and none are broken.
 
 Done when: every category has a score and evidence.
 

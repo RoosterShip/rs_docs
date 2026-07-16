@@ -1,7 +1,7 @@
 {
   "name": "rs-docs",
-  "version": "0.1.0",
-  "description": "A document production pipeline for great technical docs — concept interviews, argument-mapped writeups, four-role reviews, validated Mermaid diagrams, and publishing to PDF or Notion.",
+  "version": "1.0.0",
+  "description": "A Notion-native document production pipeline: idea interviews, inline-comment feedback loops, argument-mapped writeups, four-role reviews, validated Mermaid diagrams, and export to PDF or markdown.",
   "author": {
     "name": "Chris Jimison",
     "email": "chris@roostership.com"
@@ -17,14 +17,17 @@
   ],
   "skills": [
     "./skills/doc-help",
-    "./skills/doc-concept",
+    "./skills/doc-idea",
+    "./skills/doc-feedback",
     "./skills/doc-writeup",
     "./skills/doc-review",
     "./skills/doc-publish",
+    "./skills/doc-export",
     "./skills/doc-setup",
     "./skills/doc-interviewing",
     "./skills/doc-style",
     "./skills/doc-mermaid",
-    "./skills/doc-types"
+    "./skills/doc-types",
+    "./skills/doc-notion"
   ]
 }

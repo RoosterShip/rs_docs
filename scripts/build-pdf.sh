@@ -55,7 +55,7 @@ if command -v pandoc >/dev/null 2>&1 && [ -n "$engine" ] && [ -f "$eisvogel" ]; 
   fi
 fi
 
-echo "LaTeX layer missing (pandoc/tectonic/Eisvogel) — using md-to-pdf fallback." >&2
+echo "LaTeX layer missing (pandoc/tectonic/Eisvogel); using md-to-pdf fallback." >&2
 echo "Run /doc-setup for print-grade output." >&2
 if (cd "$workdir" && npx -y md-to-pdf "$base.md" 2>&1); then
   mv "$workdir/$base.pdf" "$out"
